@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Lift Strength</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1 id="title">Today</h1></header>
+<main id="view"></main>
+<div id="timer" hidden><span id="timer-text"></span><button data-act="timer-add">+30s</button><button data-act="timer-stop">Skip</button></div>
+<nav>
+  <button data-tab="today">Today</button>
+  <button data-tab="library">Exercises</button>
+  <button data-tab="progress">Progress</button>
+  <button data-tab="profile">Profile</button>
+</nav>
+<dialog id="sheet"></dialog>
+<script src="exercises.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
