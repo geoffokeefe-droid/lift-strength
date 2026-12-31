@@ -13,13 +13,7 @@ function load() {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) {
-      // Hosted at the same address as the old Lift page? Bring its log across (the old copy is left alone).
-      const f = fresh();
-      try {
-        const old = fromOldBackup(JSON.parse(localStorage.getItem('lift-geoff-v1')));
-        if (old) return { ...f, history: old.history, profile: { ...f.profile, ...old.profile } };
-      } catch {}
-      return f;
+      return fresh();
     }
     const d = JSON.parse(raw), f = fresh();
     return { ...f, ...d, profile: { ...f.profile, ...d.profile } };
@@ -137,7 +131,7 @@ function profile() {
   return `<div class="card">
     <label class="field">Name</label><input class="wide" data-p="name" value="${esc(p.name)}">
     <label class="field">Age</label><input class="wide" data-p="age" inputmode="numeric" value="${esc(p.age)}">
-    <label class="field">Elbow care</label>${chip('elbow', '', p.elbow ? '✓ Keep tennis elbow in mind' : 'Keep tennis elbow in mind', p.elbow)}
+    <label class="field">Elbow care</label>${chip('elbow', '', p.elbow ? '✓ Go easy on my elbow' : 'Go easy on my elbow', p.elbow)}
     <label class="field">Usual session length</label>${sel('minutes', [30,45,60,75,90].map(m => [m, m + ' minutes']))}
     <label class="field">Adding weight</label>${sel('pace', [['careful','After two comfortable top-range sessions'],['quick','After one']])}
     <label class="field">Goal</label>${sel('goal', [['strength','Get stronger'],['muscle','Build muscle'],['fitness','General fitness']])}
